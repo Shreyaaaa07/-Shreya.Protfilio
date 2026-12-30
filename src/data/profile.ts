@@ -12,6 +12,8 @@ export interface ProjectItem {
   metrics: { label: string; value: string }[];
   visualType: "microservices" | "rag" | "game";
   repoUrl: string;
+  liveUrl?: string;
+  videoUrl?: string;
   accent: string;
 }
 
@@ -59,7 +61,12 @@ export const PROFILE = {
   phone: "+91 9272062404",
   phoneHref: "tel:+919272062404",
   github: "https://github.com/Shreyaaaa07",
+  githubUsername: "Shreyaaaa07",
   githubHandle: "@Shreyaaaa07",
+  // Optional: set via .env (VITE_DISCORD_ID) or paste your real Discord User ID here for Lanyard
+  discordId: import.meta.env.VITE_DISCORD_ID ?? "",
+  // Optional: set via .env (VITE_WEB3FORMS_ACCESS_KEY) or paste your real Web3Forms key here
+  web3formsAccessKey: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? "",
   // Replace with your exact LinkedIn profile URL
   linkedin: "https://www.linkedin.com/in/shreya-bhosale",
   linkedinNeedsUpdate: true,
@@ -231,7 +238,9 @@ export const PROJECTS: ProjectItem[] = [
       { label: "Physics", value: "AABB + Gravity" },
     ],
     visualType: "game",
-    repoUrl: "https://github.com/Shreyaaaa07",
+    repoUrl: "https://github.com/Shreyaaaa07/solar-skimmer",
+    // liveUrl: "https://your-solar-skimmer-live-url",
+    // videoUrl: "/videos/solar-skimmer.mp4",
     accent: "#22d3ee",
   },
 ];

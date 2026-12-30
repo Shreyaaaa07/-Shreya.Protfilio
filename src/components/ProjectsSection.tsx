@@ -1,20 +1,49 @@
 import { useState } from "react";
-import { ArrowUpRight, CheckCircle2, Github, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ExternalLink, Gamepad2, Github, Play, X } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "../data/profile";
 import { MicroservicesVisual } from "./project-visuals/MicroservicesVisual";
 import { RagVisual } from "./project-visuals/RagVisual";
 import { SolarSkimmerGame } from "./project-visuals/SolarSkimmerGame";
+import { ProjectVideoVisual } from "./project-visuals/ProjectVideoVisual";
 
 export function ProjectsSection() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [detailProject, setDetailProject] = useState<ProjectItem | null>(null);
+  const [showGameVideo, setShowGameVideo] = useState(false);
 
   const project = PROJECTS[activeIdx];
+  const hasLiveUrl = Boolean(project.liveUrl?.trim());
+  const hasVideoUrl = Boolean(project.videoUrl?.trim());
+
+  const handleSelectProject = (idx: number) => {
+    setActiveIdx(idx);
+    setShowGameVideo(false);
+  };
 
   const renderVisual = (item: ProjectItem) => {
+    const videoUrl = item.videoUrl?.trim();
+
+    // Solar Skimmer: show playable game by default; toggle video when requested
+    if (item.visualType === "game") {
+      if (videoUrl && showGameVideo) {
+        return (
+          <ProjectVideoVisual
+            title={item.title}
+            videoUrl={videoUrl}
+            onBackToGame={() => setShowGameVideo(false)}
+          />
+        );
+      }
+      return <SolarSkimmerGame />;
+    }
+
+    // Other projects: if videoUrl exists, show the video in the visual box
+    if (videoUrl) {
+      return <ProjectVideoVisual title={item.title} videoUrl={videoUrl} />;
+    }
+
     if (item.visualType === "microservices") return <MicroservicesVisual />;
-    if (item.visualType === "rag") return <RagVisual />;
-    return <SolarSkimmerGame />;
+    return <RagVisual />;
   };
 
   return (
@@ -39,7 +68,7 @@ export function ProjectsSection() {
             {PROJECTS.map((p, idx) => (
               <button
                 key={p.id}
-                onClick={() => setActiveIdx(idx)}
+                onClick={() => handleSelectProject(idx)}
                 className={`flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs transition-all duration-300 ${
                   idx === activeIdx
                     ? "border-teal-300/60 bg-teal-300/15 text-teal-200 shadow-[0_0_20px_rgba(94,234,212,0.18)]"
@@ -121,6 +150,36 @@ export function ProjectsSection() {
                   <span>Deep Dive</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
+                {hasLiveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-teal-300/40 bg-teal-300/10 px-5 py-2.5 text-xs sm:text-sm font-medium text-teal-200 transition-colors hover:border-teal-300/70 hover:bg-teal-300/20"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    <span>Live Demo</span>
+                  </a>
+                )}
+                {project.visualType === "game" && hasVideoUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setShowGameVideo((prev) => !prev)}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-2.5 text-xs sm:text-sm font-medium text-slate-200 transition-colors hover:border-teal-300/50 hover:text-teal-200"
+                  >
+                    {showGameVideo ? (
+                      <>
+                        <Gamepad2 className="h-4 w-4" />
+                        <span>Play Game</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="h-4 w-4" />
+                        <span>Watch video</span>
+                      </>
+                    )}
+                  </button>
+                )}
                 <a
                   href={project.repoUrl}
                   target="_blank"
@@ -136,32 +195,6 @@ export function ProjectsSection() {
 
           {/* Right: Live Interactive Preview */}
           <div className="lg:col-span-7">{renderVisual(project)}</div>
-        </div>
-
-        {/* Quick bottom preview cards */}
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {PROJECTS.map((p, idx) => (
-            <button
-              key={p.id}
-              onClick={() => setActiveIdx(idx)}
-              className={`group flex flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-300 ${
-                idx === activeIdx
-                  ? "border-teal-300/45 bg-teal-300/[0.06]"
-                  : "border-white/10 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.04]"
-              }`}
-            >
-              <div className="flex items-center justify-between font-mono text-[11px]">
-                <span className="text-teal-300">{p.index}</span>
-                <span className="text-slate-500">{p.date}</span>
-              </div>
-              <div className="mt-3">
-                <p className="font-display text-lg font-semibold text-slate-100 group-hover:text-teal-200 transition-colors">
-                  {p.title}
-                </p>
-                <p className="mt-1 text-xs text-slate-400 line-clamp-2">{p.subtitle}</p>
-              </div>
-            </button>
-          ))}
         </div>
       </div>
 
@@ -226,14 +259,29 @@ export function ProjectsSection() {
             </div>
 
             <div className="mt-7 flex flex-wrap gap-3">
+              {detailProject.liveUrl?.trim() && (
+                <a
+                  href={detailProject.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-teal-300 px-5 py-2.5 text-sm font-semibold text-[#07090e] hover:bg-white transition-colors"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  <span>Live Demo</span>
+                </a>
+              )}
               <a
                 href={detailProject.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-teal-300 px-5 py-2.5 text-sm font-semibold text-[#07090e] hover:bg-white transition-colors"
+                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+                  detailProject.liveUrl?.trim()
+                    ? "border border-white/15 bg-white/[0.04] text-slate-200 hover:border-teal-300/50 hover:text-teal-200"
+                    : "bg-teal-300 text-[#07090e] hover:bg-white"
+                }`}
               >
                 <Github className="h-4 w-4" />
-                <span>View Profile on GitHub</span>
+                <span>View on GitHub</span>
               </a>
               <button
                 onClick={() => setDetailProject(null)}
