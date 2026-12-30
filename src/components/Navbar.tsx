@@ -37,7 +37,7 @@ export function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "py-3 bg-[#07090e]/82 backdrop-blur-xl border-b border-white/[0.07] shadow-[0_10px_40px_rgba(0,0,0,0.45)]"
+            ? "py-3 bg-[#07090e]/90 backdrop-blur-md border-b border-white/[0.08]"
             : "py-5"
         }`}
       >
@@ -45,35 +45,33 @@ export function Navbar() {
           {/* Logo */}
           <a
             href="#home"
-            className="group flex items-center gap-2 font-display text-lg font-bold tracking-tight text-slate-100"
-            data-cursor="TOP"
+            className="group flex items-center gap-2.5 font-display text-lg font-medium tracking-tight text-teal-300 transition-colors hover:text-teal-200"
+            data-cursor="Top"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-xs font-mono text-teal-300 transition-colors group-hover:border-teal-300/50 group-hover:bg-teal-300/10">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.03] text-xs font-sans font-medium text-teal-300 transition-colors group-hover:border-teal-300/50">
               {PROFILE.monogram}
             </span>
-            <span className="hidden sm:inline">
+            <span className="hidden sm:inline text-slate-100 group-hover:text-teal-200 transition-colors">
               {PROFILE.firstName}
-              <span className="text-teal-300">.</span>
             </span>
           </a>
 
           {/* Center email pill (desktop) */}
           <button
             onClick={copyEmail}
-            data-cursor="COPY"
-            className={`hidden md:flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs transition-all duration-300 ${
+            data-cursor="Copy"
+            className={`hidden md:flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs transition-colors duration-200 ${
               scrolled
-                ? "border-white/10 bg-[#0b0f18]/80 backdrop-blur-xl text-slate-300 hover:border-teal-300/40 hover:text-teal-200"
-                : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-teal-300/40 hover:text-teal-200"
+                ? "border-teal-300/30 bg-[#0b0f18]/80 text-teal-300 hover:border-teal-300/60 hover:text-teal-200"
+                : "border-teal-300/30 bg-white/[0.02] text-teal-300 hover:border-teal-300/60 hover:text-teal-200"
             }`}
             title="Click to copy email"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-300 animate-pulse" />
             <span>{copied ? "Copied to clipboard!" : PROFILE.email}</span>
             {copied ? (
-              <Check className="h-3.5 w-3.5 text-teal-300" />
+              <Check className="h-3.5 w-3.5" />
             ) : (
-              <Copy className="h-3 w-3 opacity-60" />
+              <Copy className="h-3 w-3 opacity-75" />
             )}
           </button>
 
@@ -81,15 +79,15 @@ export function Navbar() {
           <nav
             className={`hidden lg:flex items-center gap-1 rounded-full border px-2 py-1 transition-all duration-300 ${
               scrolled
-                ? "border-white/10 bg-[#0b0f18]/80 backdrop-blur-xl"
-                : "border-white/10 bg-white/[0.02] backdrop-blur-md"
+                ? "border-white/10 bg-[#0b0f18]/85"
+                : "border-white/10 bg-white/[0.02]"
             }`}
           >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide text-slate-300 transition-colors hover:bg-white/[0.07] hover:text-teal-200"
+                className="rounded-full px-3.5 py-1.5 text-sm font-normal text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-teal-300"
               >
                 {link.label}
               </a>
@@ -99,7 +97,7 @@ export function Navbar() {
           {/* Mobile menu button */}
           <button
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0b0f18]/80 text-slate-200 backdrop-blur-xl lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0b0f18]/85 text-teal-300 lg:hidden"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -109,20 +107,19 @@ export function Navbar() {
 
       {/* Mobile full-screen drawer */}
       <div
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#07090e]/95 px-8 py-24 backdrop-blur-2xl transition-all duration-500 lg:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col justify-between bg-[#07090e]/95 px-8 py-24 backdrop-blur-xl transition-all duration-500 lg:hidden ${
           menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
         <div className="flex flex-col gap-5">
-          {NAV_LINKS.map((link, idx) => (
+          {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="group flex items-baseline gap-4 font-display text-4xl font-semibold text-slate-100 transition-colors hover:text-teal-300"
+              className="font-display text-4xl font-normal text-slate-100 transition-colors hover:text-teal-300"
             >
-              <span className="font-mono text-xs text-teal-300/70">0{idx + 1}</span>
-              <span>{link.label}</span>
+              {link.label}
             </a>
           ))}
         </div>
@@ -130,12 +127,12 @@ export function Navbar() {
         <div className="space-y-3 border-t border-white/10 pt-6">
           <button
             onClick={copyEmail}
-            className="flex items-center gap-2 font-mono text-sm text-teal-300"
+            className="flex items-center gap-2 text-sm text-teal-300 hover:text-teal-200"
           >
             <span>{copied ? "Email copied!" : PROFILE.email}</span>
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           </button>
-          <p className="font-mono text-xs text-slate-400">{PROFILE.phone} • {PROFILE.location}</p>
+          <p className="text-xs text-slate-400">{PROFILE.phone} · {PROFILE.location}</p>
         </div>
       </div>
     </>

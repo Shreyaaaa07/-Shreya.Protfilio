@@ -76,7 +76,7 @@ export function CustomCursor() {
       {/* Precision dot */}
       <div
         ref={dotRef}
-        className={`fixed left-0 top-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-teal-300 shadow-[0_0_10px_rgba(94,234,212,0.9)] transition-opacity duration-200 ${
+        className={`fixed left-0 top-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-slate-200 transition-opacity duration-200 ${
           visible ? (label ? "opacity-0" : "opacity-100") : "opacity-0"
         }`}
       />
@@ -87,14 +87,14 @@ export function CustomCursor() {
           visible ? "opacity-100" : "opacity-0"
         } ${
           label
-            ? "-ml-9 -mt-9 h-18 w-18 border-teal-300/70 bg-teal-300/15 backdrop-blur-sm"
+            ? "-ml-9 -mt-9 h-18 w-18 border-white/45 bg-white/10 backdrop-blur-sm"
             : hovering
-            ? "-ml-6 -mt-6 h-12 w-12 border-teal-300/60 bg-teal-300/10"
-            : "-ml-4 -mt-4 h-8 w-8 border-white/30 bg-transparent"
+            ? "-ml-6 -mt-6 h-12 w-12 border-white/45 bg-white/[0.06]"
+            : "-ml-4 -mt-4 h-8 w-8 border-white/25 bg-transparent"
         }`}
       >
         {label && (
-          <span className="font-mono text-[9px] font-semibold tracking-[0.18em] text-teal-200 uppercase">
+          <span className="text-[11px] font-medium text-slate-100">
             {label}
           </span>
         )}

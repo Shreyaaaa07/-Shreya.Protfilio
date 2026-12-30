@@ -56,7 +56,7 @@ export function SideRails() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-slate-400 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-teal-300/50 hover:text-teal-300"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] text-teal-300/80 transition-colors hover:border-teal-300/50 hover:text-teal-200"
           >
             <Github className="h-4 w-4" />
           </a>
@@ -65,26 +65,26 @@ export function SideRails() {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-slate-400 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-teal-300/50 hover:text-teal-300"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] text-teal-300/80 transition-colors hover:border-teal-300/50 hover:text-teal-200"
           >
             <Linkedin className="h-4 w-4" />
           </a>
           <a
             href={`mailto:${PROFILE.email}`}
             aria-label="Email"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-slate-400 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-teal-300/50 hover:text-teal-300"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] text-teal-300/80 transition-colors hover:border-teal-300/50 hover:text-teal-200"
           >
             <Mail className="h-4 w-4" />
           </a>
           <a
             href={PROFILE.phoneHref}
             aria-label="Phone"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-slate-400 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-teal-300/50 hover:text-teal-300"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] text-teal-300/80 transition-colors hover:border-teal-300/50 hover:text-teal-200"
           >
             <Phone className="h-4 w-4" />
           </a>
         </div>
-        <div className="h-14 w-[1px] bg-gradient-to-b from-teal-300/50 to-transparent" />
+        <div className="h-14 w-[1px] bg-white/15" />
       </aside>
 
       {/* Right Section Dots */}
@@ -99,10 +99,10 @@ export function SideRails() {
               aria-label={`Jump to ${s.label}`}
             >
               <span
-                className={`font-mono text-[10px] tracking-[0.18em] uppercase transition-all duration-300 ${
+                className={`text-xs transition-all duration-300 ${
                   isActive
                     ? "opacity-100 text-teal-300 translate-x-0"
-                    : "opacity-0 text-slate-500 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0"
+                    : "opacity-0 text-slate-400 translate-x-2 group-hover:opacity-100 group-hover:text-teal-300 group-hover:translate-x-0"
                 }`}
               >
                 {s.label}
@@ -110,7 +110,7 @@ export function SideRails() {
               <span
                 className={`block rounded-full transition-all duration-300 ${
                   isActive
-                    ? "h-2.5 w-2.5 bg-teal-300 shadow-[0_0_12px_rgba(94,234,212,0.9)]"
+                    ? "h-2 w-2 bg-slate-200"
                     : "h-1.5 w-1.5 bg-white/25 group-hover:bg-teal-300/70"
                 }`}
               />

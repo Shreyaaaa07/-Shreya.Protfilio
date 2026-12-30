@@ -42,10 +42,10 @@ export function Preloader({ onComplete }: PreloaderProps) {
       aria-hidden={exiting}
     >
       {/* Top row */}
-      <div className="flex items-center justify-between text-xs font-mono tracking-[0.22em] text-slate-400 uppercase">
+      <div className="flex items-center justify-between text-xs text-slate-400">
         <span className="flex items-center gap-2.5 text-slate-200">
-          <span className="h-2 w-2 rounded-full bg-teal-300 shadow-[0_0_12px_rgba(94,234,212,0.85)]" />
-          {PROFILE.monogram}.PORTFOLIO
+          <span className="h-1.5 w-1.5 rounded-full bg-slate-300" />
+          {PROFILE.fullName}
         </span>
         <span>{PROFILE.location}</span>
       </div>
@@ -53,29 +53,29 @@ export function Preloader({ onComplete }: PreloaderProps) {
       {/* Center hero wordmark */}
       <div className="flex flex-col items-center justify-center text-center gap-5">
         <div className="overflow-hidden">
-          <p className="font-display text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-slate-100">
-            {PROFILE.firstName} <span className="text-gradient-accent">{PROFILE.lastName}</span>
+          <p className="font-display text-3xl sm:text-5xl md:text-6xl font-medium tracking-tight text-slate-100">
+            {PROFILE.firstName} <span className="italic text-slate-300">{PROFILE.lastName}</span>
           </p>
         </div>
-        <div className="w-56 sm:w-72 h-[2px] bg-white/10 rounded-full overflow-hidden">
+        <div className="w-56 sm:w-72 h-[1px] bg-white/15 overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-teal-300 via-cyan-300 to-indigo-400 transition-all duration-100 ease-out"
+            className="h-full bg-slate-200 transition-all duration-100 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
-        <p className="text-[11px] font-mono tracking-[0.26em] uppercase text-slate-500">
-          Initializing 3D Experience &amp; Physics
+        <p className="text-xs text-slate-500">
+          Loading portfolio
         </p>
       </div>
 
       {/* Bottom counter */}
       <div className="flex items-end justify-between">
-        <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-slate-500">
-          Full-Stack • Microservices • AI
+        <span className="text-xs text-slate-500">
+          Full-stack · Microservices · Applied AI
         </span>
-        <span className="font-display text-5xl sm:text-7xl font-bold tabular-nums leading-none text-slate-100">
+        <span className="font-display text-5xl sm:text-7xl font-medium tabular-nums leading-none text-slate-100">
           {String(progress).padStart(2, "0")}
-          <span className="text-teal-300 text-3xl sm:text-4xl">%</span>
+          <span className="text-slate-400 text-3xl sm:text-4xl">%</span>
         </span>
       </div>
     </div>

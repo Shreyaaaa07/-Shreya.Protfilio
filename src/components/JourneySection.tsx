@@ -51,12 +51,12 @@ export function JourneySection() {
       className="relative px-5 py-24 sm:px-8 lg:px-14 lg:py-32"
     >
       <div className="mx-auto max-w-[1200px]">
-        <div className="mb-16 text-center space-y-3">
-          <p className="font-mono text-xs tracking-[0.26em] uppercase text-teal-300">
-            03 / Education &amp; Milestones
+        <div className="mb-16 text-center space-y-2.5">
+          <p className="text-sm text-slate-400">
+            Education &amp; milestones
           </p>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-50">
-            My <span className="text-gradient-accent">Journey</span>
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-slate-50">
+            My <span className="italic text-slate-300">journey</span>
           </h2>
           <p className="mx-auto max-w-xl text-sm sm:text-base text-slate-400">
             Academic foundations in computer science paired with continuous hands-on shipping and
@@ -67,8 +67,8 @@ export function JourneySection() {
         <div className="journey-list relative">
           {/* Base line */}
           <div className="absolute left-5 top-0 bottom-0 w-[1px] bg-white/10 md:left-1/2 md:-translate-x-1/2" />
-          {/* Glowing scroll-drawn beam */}
-          <div className="journey-progress-line absolute left-5 top-0 bottom-0 w-[2px] origin-top bg-gradient-to-b from-teal-300 via-cyan-300 to-indigo-400 shadow-[0_0_16px_rgba(94,234,212,0.7)] md:left-1/2 md:-translate-x-1/2" />
+          {/* Scroll-drawn line */}
+          <div className="journey-progress-line absolute left-5 top-0 bottom-0 w-[1.5px] origin-top bg-slate-300/70 md:left-1/2 md:-translate-x-1/2" />
 
           <div className="space-y-10 md:space-y-14">
             {JOURNEY.map((item, idx) => {
@@ -79,20 +79,26 @@ export function JourneySection() {
                   : item.type === "CERTIFICATION"
                   ? Award
                   : Code2;
+              const typeLabel =
+                item.type === "EDUCATION"
+                  ? "Education"
+                  : item.type === "CERTIFICATION"
+                  ? "Certification"
+                  : "Project";
 
               return (
                 <div
                   key={`${item.title}-${idx}`}
-                  className={`journey-card relative grid items-start gap-6 pl-14 md:grid-cols-2 md:pl-0`}
+                  className="journey-card relative grid items-start gap-6 pl-14 md:grid-cols-2 md:pl-0"
                 >
                   {/* Node dot */}
-                  <div className="absolute left-5 top-6 -translate-x-1/2 flex h-4 w-4 items-center justify-center rounded-full border border-teal-300 bg-[#07090e] shadow-[0_0_14px_rgba(94,234,212,0.7)] md:left-1/2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
+                  <div className="absolute left-5 top-6 -translate-x-1/2 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-slate-300 bg-[#07090e] md:left-1/2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-slate-200" />
                   </div>
 
                   {/* Card */}
                   <div
-                    className={`rounded-3xl border border-white/10 bg-white/[0.025] p-6 sm:p-7 backdrop-blur-md transition-all duration-300 hover:border-teal-300/35 hover:bg-white/[0.04] ${
+                    className={`rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-7 transition-colors duration-200 hover:border-white/20 ${
                       isLeft ? "md:col-start-1 md:mr-10 md:text-right" : "md:col-start-2 md:ml-10"
                     }`}
                   >
@@ -101,18 +107,18 @@ export function JourneySection() {
                         isLeft ? "md:justify-end" : ""
                       }`}
                     >
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-300/25 bg-teal-300/10 px-2.5 py-1 font-mono text-[10px] tracking-[0.18em] uppercase text-teal-200">
-                        <Icon className="h-3 w-3" />
-                        {item.type}
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 text-xs text-slate-300">
+                        <Icon className="h-3 w-3 text-slate-400" />
+                        {typeLabel}
                       </span>
-                      <span className="font-mono text-xs text-slate-400">{item.year}</span>
+                      <span className="text-xs text-slate-400">{item.year}</span>
                     </div>
 
-                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-slate-50">
+                    <h3 className="font-display text-xl sm:text-2xl font-medium text-slate-50">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-sm font-medium text-teal-200/90">{item.org}</p>
-                    <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500">
+                    <p className="mt-1 text-sm font-medium text-slate-300">{item.org}</p>
+                    <p className="mt-1 text-xs text-slate-500">
                       {item.meta}
                     </p>
                     <p className="mt-3 text-sm leading-relaxed text-slate-300/90">

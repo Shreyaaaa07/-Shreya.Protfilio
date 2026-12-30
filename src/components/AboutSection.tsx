@@ -59,11 +59,11 @@ export function AboutSection() {
           {/* Section Label */}
           <div className="lg:col-span-3">
             <div className="sticky top-28 space-y-4">
-              <p className="font-mono text-xs tracking-[0.26em] uppercase text-teal-300">
-                01 / About Me
+              <p className="text-sm text-slate-400">
+                About
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-slate-100">
-                Engineering Systems With Precision &amp; Craft
+              <h2 className="font-display text-2xl sm:text-3xl font-medium leading-snug text-slate-100">
+                Engineering systems with precision &amp; craft
               </h2>
               <p className="text-sm leading-relaxed text-slate-400">
                 {PROFILE.bioStatement}
@@ -73,9 +73,9 @@ export function AboutSection() {
 
           {/* Right: Editorial scroll-scrubbed statement + metrics */}
           <div className="lg:col-span-9 space-y-16">
-            <p className="about-statement font-display text-[clamp(1.85rem,4vw,3.35rem)] font-medium leading-[1.18] tracking-[-0.02em] text-slate-100">
+            <p className="about-statement font-display text-[clamp(1.85rem,3.6vw,3.15rem)] font-normal leading-[1.24] tracking-[-0.015em] text-slate-100">
               {words.map((word, idx) => (
-                <span key={idx} className="about-word inline-block mr-[0.28em]">
+                <span key={idx} className="about-word inline-block mr-[0.26em]">
                   {word}
                 </span>
               ))}
@@ -86,14 +86,13 @@ export function AboutSection() {
               {PROFILE.metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="about-metric group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition-all duration-300 hover:border-teal-300/40 hover:bg-white/[0.045]"
+                  className="about-metric rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-colors duration-200 hover:border-white/20"
                 >
-                  <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-teal-300/10 blur-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-gradient-accent">
+                  <p className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-slate-50">
                     {m.value}
                   </p>
                   <p className="mt-2 text-sm font-medium text-slate-200">{m.label}</p>
-                  <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
+                  <p className="mt-0.5 text-xs text-slate-500">
                     {m.detail}
                   </p>
                 </div>

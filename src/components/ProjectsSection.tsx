@@ -55,28 +55,27 @@ export function ProjectsSection() {
         {/* Header */}
         <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-xs tracking-[0.26em] uppercase text-teal-300 mb-3">
-              04 / Selected Work
+            <p className="text-sm text-slate-400 mb-2">
+              Selected work
             </p>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-50">
-              Featured <span className="text-gradient-accent">Projects</span>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-slate-50">
+              Featured <span className="italic text-slate-300">projects</span>
             </h2>
           </div>
 
-          {/* Index switcher */}
+          {/* Project switcher */}
           <div className="flex flex-wrap items-center gap-2">
             {PROJECTS.map((p, idx) => (
               <button
                 key={p.id}
                 onClick={() => handleSelectProject(idx)}
-                className={`flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs transition-all duration-300 ${
+                className={`rounded-full border px-4 py-2 text-xs sm:text-sm transition-colors duration-200 ${
                   idx === activeIdx
-                    ? "border-teal-300/60 bg-teal-300/15 text-teal-200 shadow-[0_0_20px_rgba(94,234,212,0.18)]"
-                    : "border-white/10 bg-white/[0.025] text-slate-400 hover:border-white/25 hover:text-slate-200"
+                    ? "border-teal-300/60 bg-teal-400/15 text-teal-200"
+                    : "border-white/12 bg-white/[0.02] text-teal-300/80 hover:border-teal-300/40 hover:text-teal-200"
                 }`}
               >
-                <span className="opacity-70">{p.index}</span>
-                <span>{p.shortTitle}</span>
+                {p.shortTitle}
               </button>
             ))}
           </div>
@@ -85,24 +84,20 @@ export function ProjectsSection() {
         {/* Main Showcase Card */}
         <div
           key={project.id}
-          className="grid gap-8 rounded-[28px] border border-white/10 bg-white/[0.025] p-6 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10 backdrop-blur-xl animate-role-in"
+          className="grid gap-8 rounded-[28px] border border-white/10 bg-white/[0.02] p-6 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10 animate-role-in"
         >
           {/* Left: Details */}
           <div className="flex flex-col justify-between lg:col-span-5 space-y-6">
             <div>
-              <div className="flex items-center gap-3 font-mono text-xs">
-                <span className="text-teal-300 font-semibold">{project.index} / 03</span>
-                <span className="h-1 w-1 rounded-full bg-slate-600" />
-                <span className="uppercase tracking-[0.16em] text-slate-400">
-                  {project.category}
-                </span>
+              <div className="flex items-center gap-3 text-xs text-slate-400">
+                <span>{project.category}</span>
                 <span className="ml-auto text-slate-500">{project.date}</span>
               </div>
 
-              <h3 className="mt-4 font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-50">
+              <h3 className="mt-3 font-display text-3xl sm:text-4xl font-medium tracking-tight text-slate-50">
                 {project.title}
               </h3>
-              <p className="mt-1.5 text-sm font-medium text-teal-200/85">
+              <p className="mt-1.5 text-sm text-slate-400">
                 {project.subtitle}
               </p>
               <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-300/90">
@@ -116,10 +111,10 @@ export function ProjectsSection() {
                     key={m.label}
                     className="rounded-xl border border-white/10 bg-black/30 p-3 text-center"
                   >
-                    <p className="font-display text-sm sm:text-base font-bold text-slate-100">
+                    <p className="font-display text-sm sm:text-base font-medium text-slate-100">
                       {m.value}
                     </p>
-                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-slate-500">
+                    <p className="mt-0.5 text-[11px] text-slate-500">
                       {m.label}
                     </p>
                   </div>
@@ -133,7 +128,7 @@ export function ProjectsSection() {
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-slate-300"
+                    className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-slate-300"
                   >
                     {tech}
                   </span>
@@ -144,10 +139,10 @@ export function ProjectsSection() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   onClick={() => setDetailProject(project)}
-                  data-cursor="READ"
-                  className="inline-flex items-center gap-2 rounded-full bg-teal-300 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#07090e] transition-all hover:bg-white hover:shadow-[0_0_24px_rgba(94,234,212,0.45)]"
+                  data-cursor="Read"
+                  className="inline-flex items-center gap-2 rounded-full bg-teal-400 px-5 py-2.5 text-xs sm:text-sm font-medium text-[#07090e] transition-colors hover:bg-teal-300"
                 >
-                  <span>Deep Dive</span>
+                  <span>Deep dive</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
                 {hasLiveUrl && (
@@ -155,22 +150,22 @@ export function ProjectsSection() {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-teal-300/40 bg-teal-300/10 px-5 py-2.5 text-xs sm:text-sm font-medium text-teal-200 transition-colors hover:border-teal-300/70 hover:bg-teal-300/20"
+                    className="inline-flex items-center gap-2 rounded-full border border-teal-300/40 px-5 py-2.5 text-xs sm:text-sm font-medium text-teal-300 transition-colors hover:border-teal-300/70 hover:text-teal-200"
                   >
                     <ExternalLink className="h-4 w-4" />
-                    <span>Live Demo</span>
+                    <span>Live demo</span>
                   </a>
                 )}
                 {project.visualType === "game" && hasVideoUrl && (
                   <button
                     type="button"
                     onClick={() => setShowGameVideo((prev) => !prev)}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-2.5 text-xs sm:text-sm font-medium text-slate-200 transition-colors hover:border-teal-300/50 hover:text-teal-200"
+                    className="inline-flex items-center gap-2 rounded-full border border-teal-300/40 px-5 py-2.5 text-xs sm:text-sm font-medium text-teal-300 transition-colors hover:border-teal-300/70 hover:text-teal-200"
                   >
                     {showGameVideo ? (
                       <>
                         <Gamepad2 className="h-4 w-4" />
-                        <span>Play Game</span>
+                        <span>Play game</span>
                       </>
                     ) : (
                       <>
@@ -184,7 +179,7 @@ export function ProjectsSection() {
                   href={project.repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-2.5 text-xs sm:text-sm font-medium text-slate-200 transition-colors hover:border-teal-300/50 hover:text-teal-200"
+                  className="inline-flex items-center gap-2 rounded-full border border-teal-300/40 px-5 py-2.5 text-xs sm:text-sm font-medium text-teal-300 transition-colors hover:border-teal-300/70 hover:text-teal-200"
                 >
                   <Github className="h-4 w-4" />
                   <span>GitHub</span>
@@ -208,49 +203,49 @@ export function ProjectsSection() {
           aria-labelledby="project-modal-title"
         >
           <div
-            className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/15 bg-[#0b1019] p-6 sm:p-8 shadow-2xl"
+            className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/15 bg-[#0b1019] p-6 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setDetailProject(null)}
               aria-label="Close modal"
-              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-slate-300 hover:border-teal-300/50 hover:text-teal-200"
+              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-teal-300 hover:border-teal-300/50 hover:text-teal-200"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <p className="font-mono text-xs tracking-[0.2em] uppercase text-teal-300">
-              {detailProject.index} • {detailProject.category} • {detailProject.date}
+            <p className="text-xs text-slate-400">
+              {detailProject.category} · {detailProject.date}
             </p>
-            <h3 id="project-modal-title" className="mt-2 font-display text-3xl font-bold text-slate-50">
+            <h3 id="project-modal-title" className="mt-2 font-display text-3xl font-medium text-slate-50">
               {detailProject.title}
             </h3>
-            <p className="mt-1 text-sm text-teal-200/80">{detailProject.subtitle}</p>
+            <p className="mt-1 text-sm text-slate-400">{detailProject.subtitle}</p>
             <p className="mt-4 text-sm leading-relaxed text-slate-300">
               {detailProject.summary}
             </p>
 
             <div className="mt-6 space-y-3 border-t border-white/10 pt-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
-                Engineering Highlights
+              <p className="text-xs text-slate-400">
+                Engineering highlights
               </p>
               {detailProject.highlights.map((h) => (
                 <div key={h} className="flex items-start gap-3 text-sm text-slate-200">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-300" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
                   <span className="leading-relaxed">{h}</span>
                 </div>
               ))}
             </div>
 
             <div className="mt-6 border-t border-white/10 pt-5">
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
-                Technologies Used
+              <p className="mb-3 text-xs text-slate-400">
+                Technologies used
               </p>
               <div className="flex flex-wrap gap-2">
                 {detailProject.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-200"
+                    className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-xs text-slate-200"
                   >
                     {tech}
                   </span>
@@ -264,20 +259,20 @@ export function ProjectsSection() {
                   href={detailProject.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-teal-300 px-5 py-2.5 text-sm font-semibold text-[#07090e] hover:bg-white transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-teal-400 px-5 py-2.5 text-sm font-medium text-[#07090e] hover:bg-teal-300 transition-colors"
                 >
                   <ExternalLink className="h-4 w-4" />
-                  <span>Live Demo</span>
+                  <span>Live demo</span>
                 </a>
               )}
               <a
                 href={detailProject.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
                   detailProject.liveUrl?.trim()
-                    ? "border border-white/15 bg-white/[0.04] text-slate-200 hover:border-teal-300/50 hover:text-teal-200"
-                    : "bg-teal-300 text-[#07090e] hover:bg-white"
+                    ? "border border-teal-300/40 text-teal-300 hover:border-teal-300/70 hover:text-teal-200"
+                    : "bg-teal-400 text-[#07090e] hover:bg-teal-300"
                 }`}
               >
                 <Github className="h-4 w-4" />
@@ -285,7 +280,7 @@ export function ProjectsSection() {
               </a>
               <button
                 onClick={() => setDetailProject(null)}
-                className="rounded-full border border-white/15 px-5 py-2.5 text-sm text-slate-300 hover:border-white/30"
+                className="rounded-full border border-teal-300/35 px-5 py-2.5 text-sm text-teal-300 hover:border-teal-300/60 hover:text-teal-200"
               >
                 Close
               </button>

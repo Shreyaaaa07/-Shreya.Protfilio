@@ -7,11 +7,11 @@ import {
 } from "../services/liveStatus";
 
 const LEVEL_CLASSES: Record<number, string> = {
-  0: "bg-white/[0.05] border-white/[0.04]",
-  1: "bg-teal-900/75 border-teal-800/50",
-  2: "bg-teal-600/75 border-teal-500/40",
-  3: "bg-teal-400/80 border-teal-300/45",
-  4: "bg-teal-300 border-teal-200 shadow-[0_0_6px_rgba(94,234,212,0.4)]",
+  0: "bg-white/[0.04] border-white/[0.05]",
+  1: "bg-slate-700/75 border-slate-600/50",
+  2: "bg-slate-500/75 border-slate-400/40",
+  3: "bg-slate-300/85 border-slate-200/50",
+  4: "bg-slate-100 border-white",
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -106,38 +106,37 @@ export function ActivitySection() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           {/* Heading on Side */}
           <div className="lg:col-span-4">
-            <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.24em] uppercase text-teal-300 mb-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
-              06 / Activity
+            <p className="text-sm text-slate-400 mb-2">
+              Activity
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-tight text-slate-50">
-              A year of <span className="text-gradient-accent">shipping.</span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.08] tracking-tight text-slate-50">
+              A year of <span className="italic text-slate-300">shipping.</span>
             </h2>
           </div>
 
           {/* Compact Heatmap Card */}
-          <div className="lg:col-span-8 rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:p-5 backdrop-blur-xl">
+          <div className="lg:col-span-8 rounded-2xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
           {/* Top Row */}
           <div className="mb-3.5 flex items-center justify-between gap-2">
             <a
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-slate-100 transition-colors hover:text-teal-200"
+              className="group inline-flex items-center gap-2 text-sm font-medium text-teal-300 transition-colors hover:text-teal-200"
             >
-              <Github className="h-4 w-4 text-teal-300" />
-              <span className="font-display">{PROFILE.githubUsername}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-slate-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-teal-300" />
+              <Github className="h-4 w-4" />
+              <span className="font-display text-base">{PROFILE.githubUsername}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 opacity-75 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
-            <span className="font-mono text-[10px] text-slate-500">
+            <span className="text-xs text-slate-500">
               Past 12 months
             </span>
           </div>
 
           {status === "loading" && (
             <div className="flex items-center justify-center gap-2.5 py-10 text-slate-400">
-              <RefreshCw className="h-4 w-4 animate-spin text-teal-300" />
-              <span className="font-mono text-[11px]">Loading GitHub activity…</span>
+              <RefreshCw className="h-4 w-4 animate-spin text-slate-400" />
+              <span className="text-xs">Loading GitHub activity…</span>
             </div>
           )}
 
@@ -150,7 +149,7 @@ export function ActivitySection() {
               <button
                 type="button"
                 onClick={() => loadContributions()}
-                className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-teal-300/35 bg-teal-300/10 px-3 py-1 font-mono text-[10px] text-teal-200 hover:bg-teal-300/20"
+                className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-teal-300/40 px-3 py-1 text-xs text-teal-300 hover:border-teal-300/70 hover:text-teal-200"
               >
                 <RefreshCw className="h-3 w-3" />
                 <span>Retry</span>
@@ -176,7 +175,7 @@ export function ActivitySection() {
                         return (
                           <div
                             key={weekIdx}
-                            className="font-mono text-[9px] text-slate-500 leading-none whitespace-nowrap overflow-visible"
+                            className="text-[10px] text-slate-500 leading-none whitespace-nowrap overflow-visible"
                           >
                             {labelObj ? labelObj.label : ""}
                           </div>
@@ -187,7 +186,7 @@ export function ActivitySection() {
 
                   {/* Day labels + Grid */}
                   <div className="flex gap-1.5">
-                    <div className="flex w-5.5 shrink-0 flex-col justify-around py-[1px] font-mono text-[9px] text-slate-500 leading-none">
+                    <div className="flex w-5.5 shrink-0 flex-col justify-around py-[1px] text-[10px] text-slate-500 leading-none">
                       <span>Mon</span>
                       <span>Wed</span>
                       <span>Fri</span>
@@ -210,7 +209,7 @@ export function ActivitySection() {
                                 onFocus={() => setHovered(day)}
                                 onMouseLeave={() => setHovered(null)}
                                 aria-label={`${day.count} contributions on ${formatDateLabel(day.date)}`}
-                                className={`aspect-square w-full rounded-[2px] border transition-transform hover:scale-125 focus:scale-125 focus:outline-none focus:ring-1 focus:ring-teal-300 ${LEVEL_CLASSES[day.level] ?? LEVEL_CLASSES[0]}`}
+                                className={`aspect-square w-full rounded-[2px] border transition-transform hover:scale-125 focus:scale-125 focus:outline-none focus:ring-1 focus:ring-slate-300 ${LEVEL_CLASSES[day.level] ?? LEVEL_CLASSES[0]}`}
                               />
                             ) : (
                               <div
@@ -227,18 +226,18 @@ export function ActivitySection() {
               </div>
 
               {/* Bottom Row: total/hover + legend */}
-              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
+              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <p className="text-slate-400">
                   {hovered ? (
                     <>
-                      <span className="font-semibold text-teal-300">
+                      <span className="font-medium text-slate-100">
                         {hovered.count} {hovered.count === 1 ? "contribution" : "contributions"}
                       </span>{" "}
                       on {formatDateLabel(hovered.date)}
                     </>
                   ) : (
                     <>
-                      <span className="font-semibold text-slate-200 tabular-nums">
+                      <span className="font-medium text-slate-200 tabular-nums">
                         {total.toLocaleString()}
                       </span>{" "}
                       contributions in the last year
