@@ -77,9 +77,9 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/shreya-bhosale",
   linkedinNeedsUpdate: true,
   roles: [
-    { top: "FULL-STACK", bottom: "ENGINEER" },
-    { top: "MICROSERVICES", bottom: "ARCHITECT" },
-    { top: "APPLIED AI", bottom: "BUILDER" },
+    { top: "Full-stack", bottom: "engineer" },
+    { top: "Microservices", bottom: "architect" },
+    { top: "Applied AI", bottom: "builder" },
   ],
   bioStatement:
     "Computer Science undergraduate specializing in scalable microservices, full-stack web architectures, and applied machine learning. Experienced in building high-concurrency real-time systems, RAG workflows, and GPU-accelerated computer vision pipelines using Node.js, Next.js, and PyTorch.",
@@ -88,8 +88,8 @@ export const PROFILE = {
   metrics: [
     { value: "8.12", label: "B.Tech CGPA", detail: "SPPU, Pune" },
     { value: "<100ms", label: "Real-Time Latency", detail: "Socket.IO + Redis" },
-    { value: "60 FPS", label: "Canvas Game Loop", detail: "Zero Dependencies" },
-    { value: "03", label: "Featured Builds", detail: "2026 Shipped" },
+    { value: "60 fps", label: "Canvas Game Loop", detail: "Zero Dependencies" },
+    { value: "3", label: "Featured Builds", detail: "2026 Shipped" },
   ],
 };
 
@@ -97,8 +97,8 @@ export const DOMAINS: DomainItem[] = [
   {
     id: "distribute",
     index: "01",
-    title: "DISTRIBUTE",
-    tagline: "Scalable Microservices & Real-Time Systems",
+    title: "Distribute",
+    tagline: "Scalable microservices & real-time systems",
     description:
       "Designing event-driven backend architectures that stay responsive under concurrent load — separating domains cleanly with message brokers, in-memory caching, and stateless auth.",
     capabilities: [
@@ -108,13 +108,13 @@ export const DOMAINS: DomainItem[] = [
       "Redis session caching & JWT authorization",
     ],
     tools: ["Node.js", "TypeScript", "RabbitMQ", "Socket.IO", "Redis", "MongoDB", "JWT", "Docker"],
-    accent: "#5eead4",
+    accent: "#cbd5e1",
   },
   {
     id: "develop",
     index: "02",
-    title: "DEVELOP",
-    tagline: "Full-Stack Web & Interactive Interfaces",
+    title: "Develop",
+    tagline: "Full-stack web & interactive interfaces",
     description:
       "Crafting responsive, high-framerate web applications from modern Next.js frontends and cloud media pipelines down to zero-dependency HTML5 Canvas physics loops.",
     capabilities: [
@@ -124,13 +124,13 @@ export const DOMAINS: DomainItem[] = [
       "Cross-platform desktop & mobile UX",
     ],
     tools: ["Next.js", "React.js", "JavaScript", "TypeScript", "Tailwind CSS", "HTML5 Canvas", "CSS3"],
-    accent: "#22d3ee",
+    accent: "#cbd5e1",
   },
   {
     id: "intelligence",
     index: "03",
-    title: "INTELLIGENCE",
-    tagline: "Applied AI, RAG & Data Analytics",
+    title: "Intelligence",
+    tagline: "Applied AI, RAG & data analytics",
     description:
       "Building practical Retrieval-Augmented Generation workflows and analytics pipelines — from Whisper transcription and vector embeddings to structured dashboards and feature engineering.",
     capabilities: [
@@ -140,7 +140,7 @@ export const DOMAINS: DomainItem[] = [
       "Data cleaning, visualization & BI modeling",
     ],
     tools: ["Python", "RAG", "OpenAI Whisper", "LLMs", "Pandas", "NumPy", "Power BI", "DAX"],
-    accent: "#818cf8",
+    accent: "#cbd5e1",
   },
 ];
 
@@ -263,7 +263,7 @@ export const JOURNEY: JourneyItem[] = [
     tags: ["Data Structures & Algorithms", "Operating Systems", "Digital Logic", "OOP"],
   },
   {
-    year: "AUG – SEPT 2026",
+    year: "Aug – Sept 2026",
     type: "PROJECT",
     title: "Distributed Systems & Real-Time Engineering",
     org: "Real-Time Chat Application (Microservices)",
@@ -273,7 +273,7 @@ export const JOURNEY: JourneyItem[] = [
     tags: ["Microservices", "Next.js 16", "Cloudinary", "MongoDB"],
   },
   {
-    year: "AUGUST 2026",
+    year: "August 2026",
     type: "CERTIFICATION",
     title: "Job Ready Data Science Course",
     org: "Instructor: Code With Harry",
@@ -283,7 +283,7 @@ export const JOURNEY: JourneyItem[] = [
     tags: ["Data Science", "Power BI", "Pandas", "Feature Engineering"],
   },
   {
-    year: "JULY – AUG 2026",
+    year: "July – Aug 2026",
     type: "PROJECT",
     title: "Applied AI & Creative Web Builds",
     org: "RAG AI Teaching Assistant & Solar Skimmer",
@@ -293,7 +293,7 @@ export const JOURNEY: JourneyItem[] = [
     tags: ["RAG", "OpenAI Whisper", "Vector Embeddings", "Canvas API"],
   },
   {
-    year: "JUNE 2026",
+    year: "June 2026",
     type: "CERTIFICATION",
     title: "Python Bootcamp",
     org: "Instructor: Code With Harry",

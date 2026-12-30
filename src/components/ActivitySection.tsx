@@ -103,19 +103,20 @@ export function ActivitySection() {
       className="relative px-5 py-16 sm:px-8 lg:px-14 lg:py-20"
     >
       <div className="mx-auto max-w-[1440px]">
-        {/* Centered Heading on Top */}
-        <div className="mb-8 text-center">
-          <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.24em] uppercase text-teal-300 mb-2.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
-            06 / Activity
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-tight text-slate-50">
-            A year of <span className="text-gradient-accent">shipping.</span>
-          </h2>
-        </div>
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+          {/* Heading on Side */}
+          <div className="lg:col-span-4">
+            <p className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.24em] uppercase text-teal-300 mb-2.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-teal-300" />
+              06 / Activity
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] tracking-tight text-slate-50">
+              A year of <span className="text-gradient-accent">shipping.</span>
+            </h2>
+          </div>
 
-        {/* Centered Compact Heatmap Card */}
-        <div className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:p-5 backdrop-blur-xl">
+          {/* Compact Heatmap Card */}
+          <div className="lg:col-span-8 rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:p-5 backdrop-blur-xl">
           {/* Top Row */}
           <div className="mb-3.5 flex items-center justify-between gap-2">
             <a
@@ -258,6 +259,7 @@ export function ActivitySection() {
               </div>
             </>
           )}
+          </div>
         </div>
       </div>
     </section>
