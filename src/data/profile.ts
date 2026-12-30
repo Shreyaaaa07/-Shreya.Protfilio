@@ -240,7 +240,7 @@ export const JOURNEY: JourneyItem[] = [
   {
     year: "2025 – 2029",
     type: "EDUCATION",
-    title: "B.Tech in Computer Science and Engineering",
+    title: "B.tech student in Computer Science & Engineering",
     org: "Savitribai Phule Pune University, Pune, India",
     meta: "CGPA: 8.12 • Expected June 2029",
     description:
