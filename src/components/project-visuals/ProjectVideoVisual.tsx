@@ -53,11 +53,11 @@ export function ProjectVideoVisual({
   return (
     <div className="relative flex h-full min-h-[340px] w-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#080d16]">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#07090e]/85 px-4 py-2.5 font-mono text-[11px]">
-        <span className="inline-flex items-center gap-2 text-teal-300">
-          <Film className="h-3.5 w-3.5" />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#07090e]/85 px-4 py-2.5 text-xs">
+        <span className="inline-flex items-center gap-2 text-slate-300">
+          <Film className="h-3.5 w-3.5 text-slate-400" />
           <span className="truncate max-w-[200px] sm:max-w-none">
-            DEMO VIDEO · {title.toUpperCase()}
+            Demo video · {title}
           </span>
         </span>
         <div className="flex items-center gap-2">
@@ -65,17 +65,17 @@ export function ProjectVideoVisual({
             <button
               type="button"
               onClick={onBackToGame}
-              className="inline-flex items-center gap-1 rounded-full border border-teal-300/35 bg-teal-300/10 px-2.5 py-1 text-[10px] text-teal-200 transition-colors hover:border-teal-300/60 hover:bg-teal-300/20"
+              className="inline-flex items-center gap-1 rounded-full border border-teal-300/35 px-2.5 py-1 text-[11px] text-teal-300 transition-colors hover:border-teal-300/65 hover:text-teal-200"
             >
               <Gamepad2 className="h-3 w-3" />
-              <span>Play Game</span>
+              <span>Play game</span>
             </button>
           )}
           <a
             href={videoUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] text-slate-300 transition-colors hover:border-teal-300/40 hover:text-teal-200"
+            className="inline-flex items-center gap-1 rounded-full border border-teal-300/35 px-2.5 py-1 text-[11px] text-teal-300 transition-colors hover:border-teal-300/65 hover:text-teal-200"
           >
             <span>Open</span>
             <ExternalLink className="h-3 w-3" />
@@ -88,7 +88,7 @@ export function ProjectVideoVisual({
         {failed ? (
           <div className="flex flex-col items-center justify-center gap-2 px-6 py-12 text-center">
             <WifiOff className="h-6 w-6 text-slate-500" />
-            <p className="font-display text-base font-semibold text-slate-200">
+            <p className="font-display text-base font-medium text-slate-200">
               Video unavailable
             </p>
             <p className="max-w-sm text-xs text-slate-400">
@@ -98,7 +98,7 @@ export function ProjectVideoVisual({
               href={videoUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-teal-300/35 bg-teal-300/10 px-4 py-1.5 font-mono text-[11px] text-teal-200 hover:bg-teal-300/20"
+              className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-teal-300/35 px-4 py-1.5 text-xs text-teal-300 hover:border-teal-300/65 hover:text-teal-200"
             >
               <span>Open video link</span>
               <ExternalLink className="h-3 w-3" />

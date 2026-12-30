@@ -26,27 +26,27 @@ const STATUS_META: Record<
 > = {
   online: {
     label: "Online",
-    dot: "bg-teal-300",
-    text: "text-teal-300",
-    ring: "border-teal-300/35 bg-teal-300/10",
+    dot: "bg-slate-200",
+    text: "text-slate-200",
+    ring: "border-white/20 bg-white/[0.06]",
   },
   idle: {
     label: "Idle",
     dot: "bg-amber-300",
-    text: "text-amber-300",
-    ring: "border-amber-300/35 bg-amber-300/10",
+    text: "text-amber-200",
+    ring: "border-amber-300/30 bg-amber-300/10",
   },
   dnd: {
-    label: "Do Not Disturb",
+    label: "Do not disturb",
     dot: "bg-rose-400",
-    text: "text-rose-300",
-    ring: "border-rose-400/35 bg-rose-400/10",
+    text: "text-rose-200",
+    ring: "border-rose-400/30 bg-rose-400/10",
   },
   offline: {
     label: "Offline",
     dot: "bg-slate-500",
     text: "text-slate-400",
-    ring: "border-white/10 bg-white/[0.04]",
+    ring: "border-white/10 bg-white/[0.03]",
   },
 };
 
@@ -239,11 +239,11 @@ export function RightNowSection() {
         {/* Header */}
         <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-xs tracking-[0.26em] uppercase text-teal-300 mb-3">
-              07 / Live Presence
+            <p className="text-sm text-slate-400 mb-2">
+              Live presence
             </p>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-50">
-              Right <span className="text-gradient-accent">Now</span>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-slate-50">
+              Right <span className="italic text-slate-300">now</span>
             </h2>
           </div>
 
@@ -251,11 +251,11 @@ export function RightNowSection() {
             <button
               type="button"
               onClick={refreshAll}
-              className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 font-mono text-xs text-slate-300 transition-colors hover:border-teal-300/50 hover:text-teal-200"
+              className="inline-flex w-fit items-center gap-2 rounded-full border border-teal-300/40 px-4 py-2 text-xs font-medium text-teal-300 transition-colors hover:border-teal-300/70 hover:text-teal-200"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${
-                  spotifyIsLoading ? "animate-spin text-teal-300" : ""
+                  spotifyIsLoading ? "animate-spin" : ""
                 }`}
               />
               <span>Refresh presence</span>
@@ -266,22 +266,22 @@ export function RightNowSection() {
         {/* 3 Live Status Cards */}
         <div className="grid gap-5 md:grid-cols-3">
           {/* Card 1: Spotify */}
-          <div className="flex min-h-[220px] flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.025] p-6 backdrop-blur-xl transition-colors hover:border-teal-300/30">
+          <div className="flex min-h-[220px] flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.02] p-6 transition-colors hover:border-white/20">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-300">
-                <Music className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-slate-300">
+                <Music className="h-3.5 w-3.5 text-slate-400" />
                 Spotify
               </span>
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] ${
                   liveTrack
-                    ? "border-teal-300/35 bg-teal-300/10 text-teal-200"
-                    : "border-white/10 bg-white/[0.04] text-slate-400"
+                    ? "border-white/20 bg-white/[0.06] text-slate-200"
+                    : "border-white/10 bg-white/[0.03] text-slate-400"
                 }`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    liveTrack ? "bg-teal-300 animate-pulse" : "bg-slate-500"
+                    liveTrack ? "bg-slate-200 animate-pulse" : "bg-slate-500"
                   }`}
                 />
                 {liveTrack ? "Playing" : "Offline"}
@@ -298,7 +298,7 @@ export function RightNowSection() {
                       className="h-14 w-14 shrink-0 rounded-xl border border-white/10 object-cover"
                     />
                   ) : (
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-teal-300">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300">
                       <Disc3 className="h-6 w-6" />
                     </div>
                   )}
@@ -307,14 +307,14 @@ export function RightNowSection() {
                       href={liveTrack.trackUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="group inline-flex max-w-full items-center gap-1 font-display text-base font-semibold text-slate-50 hover:text-teal-200"
+                      className="group inline-flex max-w-full items-center gap-1 font-display text-base font-medium text-teal-300 hover:text-teal-200"
                     >
                       <span className="truncate">{liveTrack.title}</span>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-60 group-hover:opacity-100" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-70 group-hover:opacity-100" />
                     </a>
                     <p className="truncate text-xs text-slate-300">{liveTrack.artist}</p>
                     {liveTrack.album && (
-                      <p className="truncate font-mono text-[10px] text-slate-500">
+                      <p className="truncate text-xs text-slate-500">
                         {liveTrack.album}
                       </p>
                     )}
@@ -324,11 +324,11 @@ export function RightNowSection() {
                 <div className="space-y-1.5">
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                     <div
-                      className="h-full rounded-full bg-teal-300 transition-all duration-1000 linear"
+                      className="h-full rounded-full bg-slate-200 transition-all duration-1000 linear"
                       style={{ width: `${spotifyProgress.percent}%` }}
                     />
                   </div>
-                  <div className="flex justify-between font-mono text-[10px] text-slate-500 tabular-nums">
+                  <div className="flex justify-between text-[11px] text-slate-500 tabular-nums">
                     <span>{formatDuration(spotifyProgress.elapsed)}</span>
                     <span>{formatDuration(spotifyProgress.duration)}</span>
                   </div>
@@ -343,12 +343,12 @@ export function RightNowSection() {
                     ) : (
                       <WifiOff className="h-5 w-5" />
                     )}
-                    <p className="font-display text-lg font-semibold text-slate-200">
+                    <p className="font-display text-lg font-medium text-slate-200">
                       {spotifyIsLoading
                         ? "Connecting…"
                         : spotifyIsConnected
                         ? "Not listening right now"
-                        : "Spotify Offline"}
+                        : "Spotify offline"}
                     </p>
                   </div>
                   <p className="text-xs leading-relaxed text-slate-500">
@@ -363,9 +363,9 @@ export function RightNowSection() {
                     href={PROFILE.spotifyUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex w-fit items-center gap-1.5 rounded-full border border-teal-300/30 bg-teal-300/10 px-3.5 py-1.5 font-mono text-[11px] text-teal-200 transition-colors hover:border-teal-300/60 hover:bg-teal-300/20"
+                    className="inline-flex w-fit items-center gap-1.5 rounded-full border border-teal-300/35 px-3.5 py-1.5 text-xs text-teal-300 transition-colors hover:border-teal-300/65 hover:text-teal-200"
                   >
-                    <span>Open Spotify Profile</span>
+                    <span>Open Spotify profile</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 )}
@@ -374,14 +374,14 @@ export function RightNowSection() {
           </div>
 
           {/* Card 2: Discord */}
-          <div className="flex min-h-[220px] flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.025] p-6 backdrop-blur-xl transition-colors hover:border-teal-300/30">
+          <div className="flex min-h-[220px] flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.02] p-6 transition-colors hover:border-white/20">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-300">
-                <MessageSquare className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-slate-300">
+                <MessageSquare className="h-3.5 w-3.5 text-slate-400" />
                 Discord
               </span>
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${statusMeta.ring} ${statusMeta.text}`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] ${statusMeta.ring} ${statusMeta.text}`}
               >
                 <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dot}`} />
                 {lanyardState === "online" ? statusMeta.label : "Offline"}
@@ -398,17 +398,17 @@ export function RightNowSection() {
                       className="h-12 w-12 shrink-0 rounded-full border border-white/15 object-cover"
                     />
                   ) : (
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] font-display text-sm font-bold text-teal-300">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] font-display text-sm font-medium text-slate-200">
                       {PROFILE.monogram}
                     </div>
                   )}
                   <div className="min-w-0">
-                    <p className="truncate font-display text-base font-semibold text-slate-50">
+                    <p className="truncate font-display text-base font-medium text-slate-50">
                       {presence.discord_user.global_name ||
                         presence.discord_user.display_name ||
                         presence.discord_user.username}
                     </p>
-                    <p className="truncate font-mono text-xs text-slate-400">
+                    <p className="truncate text-xs text-slate-400">
                       @{presence.discord_user.username}
                     </p>
                   </div>
@@ -422,11 +422,11 @@ export function RightNowSection() {
 
                 {currentActivity && (
                   <div className="text-xs text-slate-400">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-teal-300">
+                    <p className="font-medium text-slate-300">
                       Active in {currentActivity.name}
                     </p>
                     {(currentActivity.details || currentActivity.state) && (
-                      <p className="mt-0.5 truncate text-slate-300">
+                      <p className="mt-0.5 truncate text-slate-400">
                         {[currentActivity.details, currentActivity.state]
                           .filter(Boolean)
                           .join(" · ")}
@@ -440,17 +440,17 @@ export function RightNowSection() {
                   presence.active_on_discord_web) && (
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {presence.active_on_discord_desktop && (
-                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-slate-300">
+                      <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[11px] text-slate-300">
                         Desktop
                       </span>
                     )}
                     {presence.active_on_discord_mobile && (
-                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-slate-300">
+                      <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[11px] text-slate-300">
                         Mobile
                       </span>
                     )}
                     {presence.active_on_discord_web && (
-                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-slate-300">
+                      <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[11px] text-slate-300">
                         Web
                       </span>
                     )}
@@ -462,8 +462,8 @@ export function RightNowSection() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2.5 text-slate-400">
                     <WifiOff className="h-5 w-5" />
-                    <p className="font-display text-lg font-semibold text-slate-200">
-                      {lanyardState === "loading" ? "Connecting…" : "Discord Offline"}
+                    <p className="font-display text-lg font-medium text-slate-200">
+                      {lanyardState === "loading" ? "Connecting…" : "Discord offline"}
                     </p>
                   </div>
                   <p className="text-xs leading-relaxed text-slate-500">
@@ -476,7 +476,7 @@ export function RightNowSection() {
                 </div>
 
                 {PROFILE.discordHandle && (
-                  <p className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-slate-300">
+                  <p className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-slate-300">
                     @{PROFILE.discordHandle}
                   </p>
                 )}
@@ -485,30 +485,30 @@ export function RightNowSection() {
           </div>
 
           {/* Card 3: Local Time (IST) */}
-          <div className="flex min-h-[220px] flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.025] p-6 backdrop-blur-xl transition-colors hover:border-teal-300/30">
+          <div className="flex min-h-[220px] flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.02] p-6 transition-colors hover:border-white/20">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-300">
-                <Clock className="h-3.5 w-3.5" />
-                Local Time
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-slate-300">
+                <Clock className="h-3.5 w-3.5 text-slate-400" />
+                Local time
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-slate-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-[11px] text-slate-300">
                 {ist.isDay ? (
-                  <Sun className="h-3 w-3 text-amber-300" />
+                  <Sun className="h-3 w-3 text-slate-300" />
                 ) : (
-                  <Moon className="h-3 w-3 text-teal-300" />
+                  <Moon className="h-3 w-3 text-slate-300" />
                 )}
                 <span>IST · UTC+5:30</span>
               </span>
             </div>
 
             <div className="mt-6 space-y-2">
-              <p className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-50 tabular-nums uppercase">
+              <p className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-slate-50 tabular-nums">
                 {ist.time}
               </p>
-              <p className="font-mono text-xs text-slate-400">{ist.date}</p>
+              <p className="text-xs text-slate-400">{ist.date}</p>
             </div>
 
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+            <p className="mt-4 text-xs text-slate-500">
               {PROFILE.location}
             </p>
           </div>

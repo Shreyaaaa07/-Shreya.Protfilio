@@ -146,28 +146,55 @@ export function TechStackSection() {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Draw each shaded physics orb (flat minimal, no glow)
+      // Subtle background radial lighting
+      const glow = ctx.createRadialGradient(width * 0.5, height * 0.35, 20, width * 0.5, height * 0.45, width * 0.55);
+      glow.addColorStop(0, "rgba(94, 234, 212, 0.07)");
+      glow.addColorStop(0.55, "rgba(129, 140, 248, 0.04)");
+      glow.addColorStop(1, "rgba(7, 9, 14, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, width, height);
+
+      // Draw each 3D-shaded physics orb
       bodies.forEach((b) => {
         const meta = (b as Matter.Body & { meta?: { color: string; r: number; name: string } }).meta;
         if (!meta) return;
-        const { r, name } = meta;
+        const { color, r, name } = meta;
 
         ctx.save();
         ctx.translate(b.position.x, b.position.y);
         ctx.rotate(b.angle);
 
+        // Outer subtle shadow
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 16;
+
+        // 3D sphere shading
+        const grad = ctx.createRadialGradient(-r * 0.32, -r * 0.34, r * 0.12, 0, 0, r);
+        grad.addColorStop(0, "rgba(255, 255, 255, 0.24)");
+        grad.addColorStop(0.32, "rgba(15, 23, 42, 0.92)");
+        grad.addColorStop(1, "rgba(7, 9, 14, 0.98)");
+
         ctx.beginPath();
         ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(18, 24, 36, 0.96)";
+        ctx.fillStyle = grad;
         ctx.fill();
 
-        ctx.lineWidth = 1.25;
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+        ctx.shadowBlur = 0;
+
+        // Crisp colored rim border
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = color + "aa";
         ctx.stroke();
 
+        // Top specular crescent
+        ctx.beginPath();
+        ctx.arc(-r * 0.24, -r * 0.28, r * 0.22, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.12)";
+        ctx.fill();
+
         // Label (tech tag in IBM Plex Mono)
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = `500 ${Math.max(9, Math.round(r * 0.25))}px "IBM Plex Mono", ui-monospace, monospace`;
+        ctx.fillStyle = "#f1f5f9";
+        ctx.font = `500 ${Math.max(10, Math.round(r * 0.25))}px "IBM Plex Mono", ui-monospace, monospace`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.fillText(name, 0, 1);
@@ -254,10 +281,10 @@ export function TechStackSection() {
         <div
           ref={arenaRef}
           data-cursor="Drag"
-          className="relative h-[380px] sm:h-[440px] w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#080c14]"
+          className="relative h-[380px] sm:h-[440px] w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#080c14]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
         >
           <div
-            className="pointer-events-none absolute inset-0 opacity-15"
+            className="pointer-events-none absolute inset-0 opacity-20"
             style={{
               backgroundImage:
                 "radial-gradient(rgba(148,163,184,0.45) 1px, transparent 1px)",

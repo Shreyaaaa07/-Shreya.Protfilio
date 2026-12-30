@@ -71,16 +71,16 @@ export function SolarSkimmerGame() {
   return (
     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#181424]">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#07090e]/85 px-4 py-2.5 font-mono text-[11px]">
-        <span className="inline-flex items-center gap-2 text-teal-300">
-          <Gamepad2 className="h-3.5 w-3.5" />
-          <span>PLAYABLE GAME · SOLAR SKIMMER</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#07090e]/85 px-4 py-2.5 text-xs">
+        <span className="inline-flex items-center gap-2 text-slate-300">
+          <Gamepad2 className="h-3.5 w-3.5 text-slate-400" />
+          <span>Playable game · Solar Skimmer</span>
         </span>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setReloadKey((k) => k + 1)}
-            className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] text-slate-300 transition-colors hover:border-teal-300/40 hover:text-teal-200"
+            className="inline-flex items-center gap-1 rounded-full border border-teal-300/35 px-2.5 py-1 text-[11px] text-teal-300 transition-colors hover:border-teal-300/65 hover:text-teal-200"
             title="Reload game"
           >
             <RotateCcw className="h-3 w-3" />
@@ -90,7 +90,7 @@ export function SolarSkimmerGame() {
             href={GAME_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-full border border-teal-300/30 bg-teal-300/10 px-2.5 py-1 text-[10px] text-teal-200 transition-colors hover:border-teal-300/60 hover:bg-teal-300/20"
+            className="inline-flex items-center gap-1 rounded-full border border-teal-300/35 px-2.5 py-1 text-[11px] text-teal-300 transition-colors hover:border-teal-300/65 hover:text-teal-200"
             title="Open Solar Skimmer in full screen"
           >
             <span>Fullscreen</span>
@@ -115,7 +115,7 @@ export function SolarSkimmerGame() {
       </div>
 
       {/* Hint bar */}
-      <p className="border-t border-white/10 bg-[#07090e]/85 px-4 py-2 text-center font-mono text-[10px] tracking-[0.14em] uppercase text-slate-400">
+      <p className="border-t border-white/10 bg-[#07090e]/85 px-4 py-2 text-center text-xs text-slate-400">
         Click inside game to play · Space / ↑ Boost · Hold ↓ Duck / Dive
       </p>
     </div>
