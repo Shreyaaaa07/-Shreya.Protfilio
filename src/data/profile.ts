@@ -63,8 +63,14 @@ export const PROFILE = {
   github: "https://github.com/Shreyaaaa07",
   githubUsername: "Shreyaaaa07",
   githubHandle: "@Shreyaaaa07",
-  // Optional: set via .env (VITE_DISCORD_ID) or paste your real Discord User ID here for Lanyard
+  // Discord username handle (for display). Lanyard API requires your 17-20 digit numeric User ID.
+  discordHandle: "shreya_19006",
+  // Optional: set via .env (VITE_DISCORD_ID) or paste your numeric Discord User ID here for Lanyard
   discordId: import.meta.env.VITE_DISCORD_ID ?? "",
+  // Spotify profile link
+  spotifyUrl: "https://open.spotify.com/user/31vipt2nvdzha744nvnzxldga4uy?si=32985525f39a40d5",
+  // Optional: set via .env (VITE_SPOTIFY_API_URL=/api/spotify) when deploying api/spotify.ts
+  spotifyApiUrl: import.meta.env.VITE_SPOTIFY_API_URL ?? "",
   // Optional: set via .env (VITE_WEB3FORMS_ACCESS_KEY) or paste your real Web3Forms key here
   web3formsAccessKey: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? "",
   // Replace with your exact LinkedIn profile URL

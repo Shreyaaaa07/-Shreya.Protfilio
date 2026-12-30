@@ -11,43 +11,14 @@ import {
   WifiOff,
 } from "lucide-react";
 import { PROFILE } from "../data/profile";
-
-interface LanyardSpotify {
-  track_id: string;
-  timestamps: {
-    start: number;
-    end: number;
-  };
-  song: string;
-  artist: string;
-  album: string;
-  album_art_url: string;
-}
-
-interface LanyardActivity {
-  id: string;
-  name: string;
-  type: number;
-  state?: string;
-  details?: string;
-}
-
-interface LanyardData {
-  discord_user: {
-    id: string;
-    username: string;
-    avatar: string | null;
-    global_name?: string | null;
-    display_name?: string | null;
-  };
-  discord_status: "online" | "idle" | "dnd" | "offline";
-  activities: LanyardActivity[];
-  active_on_discord_desktop?: boolean;
-  active_on_discord_mobile?: boolean;
-  active_on_discord_web?: boolean;
-  listening_to_spotify: boolean;
-  spotify: LanyardSpotify | null;
-}
+import {
+  fetchLanyardPresence,
+  fetchSpotifyNowPlaying,
+  isValidDiscordSnowflake,
+  lanyardSpotifyToTrack,
+  type LanyardData,
+  type LiveSpotifyTrack,
+} from "../services/liveStatus";
 
 const STATUS_META: Record<
   LanyardData["discord_status"],
@@ -87,12 +58,27 @@ function formatDuration(ms: number): string {
 }
 
 export function RightNowSection() {
-  const discordId = PROFILE.discordId.trim();
+  const rawDiscordId = PROFILE.discordId.trim();
+  const hasInvalidDiscordId = Boolean(rawDiscordId) && !isValidDiscordSnowflake(rawDiscordId);
+  const validDiscordId = isValidDiscordSnowflake(rawDiscordId) ? rawDiscordId : "";
+  const spotifyApiUrl = PROFILE.spotifyApiUrl.trim();
 
   const [presence, setPresence] = useState<LanyardData | null>(null);
   const [lanyardState, setLanyardState] = useState<
-    "unconfigured" | "loading" | "online" | "offline"
-  >(discordId ? "loading" : "unconfigured");
+    "unconfigured" | "invalid_id" | "loading" | "online" | "offline"
+  >(
+    hasInvalidDiscordId
+      ? "invalid_id"
+      : validDiscordId
+      ? "loading"
+      : "unconfigured"
+  );
+
+  const [apiSpotifyTrack, setApiSpotifyTrack] = useState<LiveSpotifyTrack | null>(null);
+  const [apiSpotifyState, setApiSpotifyState] = useState<
+    "unused" | "loading" | "playing" | "idle" | "offline"
+  >(spotifyApiUrl ? "loading" : "unused");
+
   const [nowMs, setNowMs] = useState(() => Date.now());
 
   // Tick every second for live IST clock & Spotify progress bar
@@ -101,25 +87,22 @@ export function RightNowSection() {
     return () => window.clearInterval(id);
   }, []);
 
-  const fetchLanyard = useCallback(
+  const refreshPresence = useCallback(
     async (signal?: AbortSignal) => {
-      if (!discordId) {
+      if (hasInvalidDiscordId) {
+        setPresence(null);
+        setLanyardState("invalid_id");
+        return;
+      }
+      if (!validDiscordId) {
         setPresence(null);
         setLanyardState("unconfigured");
         return;
       }
 
       try {
-        const res = await fetch(
-          `https://api.lanyard.rest/v1/users/${encodeURIComponent(discordId)}`,
-          { signal }
-        );
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = (await res.json()) as { success?: boolean; data?: LanyardData };
-        if (!json.success || !json.data) {
-          throw new Error("Lanyard user unavailable");
-        }
-        setPresence(json.data);
+        const data = await fetchLanyardPresence(validDiscordId, signal);
+        setPresence(data);
         setLanyardState("online");
       } catch (err) {
         if ((err as DOMException)?.name === "AbortError") return;
@@ -127,20 +110,56 @@ export function RightNowSection() {
         setLanyardState("offline");
       }
     },
-    [discordId]
+    [validDiscordId, hasInvalidDiscordId]
   );
 
-  useEffect(() => {
-    if (!discordId) return;
-    const controller = new AbortController();
-    fetchLanyard(controller.signal);
+  const refreshSpotifyApi = useCallback(
+    async (signal?: AbortSignal) => {
+      if (!spotifyApiUrl) {
+        setApiSpotifyTrack(null);
+        setApiSpotifyState("unused");
+        return;
+      }
 
-    const poll = window.setInterval(() => fetchLanyard(), 30_000);
+      try {
+        const result = await fetchSpotifyNowPlaying(spotifyApiUrl, signal);
+        if (result.isPlaying && result.track) {
+          setApiSpotifyTrack(result.track);
+          setApiSpotifyState("playing");
+        } else {
+          setApiSpotifyTrack(null);
+          setApiSpotifyState("idle");
+        }
+      } catch (err) {
+        if ((err as DOMException)?.name === "AbortError") return;
+        setApiSpotifyTrack(null);
+        setApiSpotifyState("offline");
+      }
+    },
+    [spotifyApiUrl]
+  );
+
+  const refreshAll = useCallback(() => {
+    refreshPresence();
+    refreshSpotifyApi();
+  }, [refreshPresence, refreshSpotifyApi]);
+
+  useEffect(() => {
+    if (!validDiscordId && !spotifyApiUrl) return;
+    const controller = new AbortController();
+    refreshPresence(controller.signal);
+    refreshSpotifyApi(controller.signal);
+
+    const poll = window.setInterval(() => {
+      refreshPresence();
+      refreshSpotifyApi();
+    }, 30_000);
+
     return () => {
       controller.abort();
       window.clearInterval(poll);
     };
-  }, [discordId, fetchLanyard]);
+  }, [validDiscordId, spotifyApiUrl, refreshPresence, refreshSpotifyApi]);
 
   // Real IST time computations
   const ist = useMemo(() => {
@@ -173,14 +192,32 @@ export function RightNowSection() {
     return { time, date, isDay };
   }, [nowMs]);
 
-  const spotify = presence?.listening_to_spotify ? presence.spotify : null;
+  // Choose live Spotify source: dedicated backend API first, else Lanyard
+  const liveTrack: LiveSpotifyTrack | null = useMemo(() => {
+    if (spotifyApiUrl && apiSpotifyState === "playing" && apiSpotifyTrack) {
+      return apiSpotifyTrack;
+    }
+    if (presence?.listening_to_spotify && presence.spotify) {
+      return lanyardSpotifyToTrack(presence.spotify);
+    }
+    return null;
+  }, [spotifyApiUrl, apiSpotifyState, apiSpotifyTrack, presence]);
+
   const spotifyProgress = useMemo(() => {
-    if (!spotify) return null;
-    const duration = Math.max(1, spotify.timestamps.end - spotify.timestamps.start);
-    const elapsed = Math.min(duration, Math.max(0, nowMs - spotify.timestamps.start));
+    if (!liveTrack) return null;
+    const duration = Math.max(1, liveTrack.endsAtMs - liveTrack.startedAtMs);
+    const elapsed = Math.min(duration, Math.max(0, nowMs - liveTrack.startedAtMs));
     const percent = Math.min(100, Math.max(0, (elapsed / duration) * 100));
     return { elapsed, duration, percent };
-  }, [spotify, nowMs]);
+  }, [liveTrack, nowMs]);
+
+  const spotifyIsConnected =
+    apiSpotifyState === "playing" ||
+    apiSpotifyState === "idle" ||
+    lanyardState === "online";
+
+  const spotifyIsLoading =
+    apiSpotifyState === "loading" || lanyardState === "loading";
 
   const customStatus = presence?.activities?.find((a) => a.type === 4 && a.state);
   const currentActivity = presence?.activities?.find(
@@ -210,14 +247,16 @@ export function RightNowSection() {
             </h2>
           </div>
 
-          {discordId && (
+          {(validDiscordId || spotifyApiUrl) && (
             <button
               type="button"
-              onClick={() => fetchLanyard()}
+              onClick={refreshAll}
               className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 font-mono text-xs text-slate-300 transition-colors hover:border-teal-300/50 hover:text-teal-200"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 ${lanyardState === "loading" ? "animate-spin text-teal-300" : ""}`}
+                className={`h-3.5 w-3.5 ${
+                  spotifyIsLoading ? "animate-spin text-teal-300" : ""
+                }`}
               />
               <span>Refresh presence</span>
             </button>
@@ -227,7 +266,7 @@ export function RightNowSection() {
         {/* 3 Live Status Cards */}
         <div className="grid gap-5 md:grid-cols-3">
           {/* Card 1: Spotify */}
-          <div className="flex min-h-[210px] flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.025] p-6 backdrop-blur-xl transition-colors hover:border-teal-300/30">
+          <div className="flex min-h-[220px] flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.025] p-6 backdrop-blur-xl transition-colors hover:border-teal-300/30">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-300">
                 <Music className="h-3.5 w-3.5" />
@@ -235,42 +274,50 @@ export function RightNowSection() {
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${
-                  spotify
+                  liveTrack
                     ? "border-teal-300/35 bg-teal-300/10 text-teal-200"
                     : "border-white/10 bg-white/[0.04] text-slate-400"
                 }`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    spotify ? "bg-teal-300 animate-pulse" : "bg-slate-500"
+                    liveTrack ? "bg-teal-300 animate-pulse" : "bg-slate-500"
                   }`}
                 />
-                {spotify ? "Playing" : "Offline"}
+                {liveTrack ? "Playing" : "Offline"}
               </span>
             </div>
 
-            {spotify && spotifyProgress ? (
+            {liveTrack && spotifyProgress ? (
               <div className="mt-5 space-y-4">
                 <div className="flex items-center gap-3.5">
-                  <img
-                    src={spotify.album_art_url}
-                    alt={`${spotify.album} cover`}
-                    className="h-14 w-14 shrink-0 rounded-xl border border-white/10 object-cover"
-                  />
+                  {liveTrack.albumArtUrl ? (
+                    <img
+                      src={liveTrack.albumArtUrl}
+                      alt={`${liveTrack.album} cover`}
+                      className="h-14 w-14 shrink-0 rounded-xl border border-white/10 object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-teal-300">
+                      <Disc3 className="h-6 w-6" />
+                    </div>
+                  )}
                   <div className="min-w-0 flex-1">
                     <a
-                      href={`https://open.spotify.com/track/${spotify.track_id}`}
+                      href={liveTrack.trackUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="group inline-flex max-w-full items-center gap-1 font-display text-base font-semibold text-slate-50 hover:text-teal-200"
                     >
-                      <span className="truncate">{spotify.song}</span>
+                      <span className="truncate">{liveTrack.title}</span>
                       <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-60 group-hover:opacity-100" />
                     </a>
-                    <p className="truncate text-xs text-slate-300">{spotify.artist}</p>
-                    <p className="truncate font-mono text-[10px] text-slate-500">
-                      {spotify.album}
-                    </p>
+                    <p className="truncate text-xs text-slate-300">{liveTrack.artist}</p>
+                    {liveTrack.album && (
+                      <p className="truncate font-mono text-[10px] text-slate-500">
+                        {liveTrack.album}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -288,34 +335,46 @@ export function RightNowSection() {
                 </div>
               </div>
             ) : (
-              <div className="mt-6 flex flex-col gap-2">
-                <div className="flex items-center gap-2.5 text-slate-400">
-                  {lanyardState === "online" ? (
-                    <Disc3 className="h-5 w-5" />
-                  ) : (
-                    <WifiOff className="h-5 w-5" />
-                  )}
-                  <p className="font-display text-lg font-semibold text-slate-200">
-                    {lanyardState === "loading"
-                      ? "Connecting…"
-                      : lanyardState === "online"
-                      ? "Not listening right now"
-                      : "Spotify Offline"}
+              <div className="mt-6 flex flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2.5 text-slate-400">
+                    {spotifyIsConnected ? (
+                      <Disc3 className="h-5 w-5" />
+                    ) : (
+                      <WifiOff className="h-5 w-5" />
+                    )}
+                    <p className="font-display text-lg font-semibold text-slate-200">
+                      {spotifyIsLoading
+                        ? "Connecting…"
+                        : spotifyIsConnected
+                        ? "Not listening right now"
+                        : "Spotify Offline"}
+                    </p>
+                  </div>
+                  <p className="text-xs leading-relaxed text-slate-500">
+                    {spotifyIsConnected
+                      ? "When a track is playing on Spotify, it appears here live."
+                      : "Live playback activates once your numeric Discord ID is connected via Lanyard or the Spotify backend is configured."}
                   </p>
                 </div>
-                <p className="text-xs leading-relaxed text-slate-500">
-                  {lanyardState === "unconfigured"
-                    ? "Connect your Discord ID for Lanyard to display live Spotify playback."
-                    : lanyardState === "offline"
-                    ? "Lanyard presence could not be reached right now."
-                    : "When a track is playing on Spotify, it appears here live."}
-                </p>
+
+                {PROFILE.spotifyUrl && (
+                  <a
+                    href={PROFILE.spotifyUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex w-fit items-center gap-1.5 rounded-full border border-teal-300/30 bg-teal-300/10 px-3.5 py-1.5 font-mono text-[11px] text-teal-200 transition-colors hover:border-teal-300/60 hover:bg-teal-300/20"
+                  >
+                    <span>Open Spotify Profile</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
               </div>
             )}
           </div>
 
           {/* Card 2: Discord */}
-          <div className="flex min-h-[210px] flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.025] p-6 backdrop-blur-xl transition-colors hover:border-teal-300/30">
+          <div className="flex min-h-[220px] flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.025] p-6 backdrop-blur-xl transition-colors hover:border-teal-300/30">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-300">
                 <MessageSquare className="h-3.5 w-3.5" />
@@ -368,7 +427,9 @@ export function RightNowSection() {
                     </p>
                     {(currentActivity.details || currentActivity.state) && (
                       <p className="mt-0.5 truncate text-slate-300">
-                        {[currentActivity.details, currentActivity.state].filter(Boolean).join(" · ")}
+                        {[currentActivity.details, currentActivity.state]
+                          .filter(Boolean)
+                          .join(" · ")}
                       </p>
                     )}
                   </div>
@@ -397,24 +458,34 @@ export function RightNowSection() {
                 )}
               </div>
             ) : (
-              <div className="mt-6 flex flex-col gap-2">
-                <div className="flex items-center gap-2.5 text-slate-400">
-                  <WifiOff className="h-5 w-5" />
-                  <p className="font-display text-lg font-semibold text-slate-200">
-                    {lanyardState === "loading" ? "Connecting…" : "Discord Offline"}
+              <div className="mt-6 flex flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2.5 text-slate-400">
+                    <WifiOff className="h-5 w-5" />
+                    <p className="font-display text-lg font-semibold text-slate-200">
+                      {lanyardState === "loading" ? "Connecting…" : "Discord Offline"}
+                    </p>
+                  </div>
+                  <p className="text-xs leading-relaxed text-slate-500">
+                    {lanyardState === "invalid_id"
+                      ? "Lanyard requires your 17–20 digit numeric User ID, not your username."
+                      : lanyardState === "unconfigured"
+                      ? "Add your numeric Discord User ID (and join the Lanyard server) to stream live status."
+                      : "Unable to load live presence from Lanyard right now."}
                   </p>
                 </div>
-                <p className="text-xs leading-relaxed text-slate-500">
-                  {lanyardState === "unconfigured"
-                    ? "Add your Discord ID to enable live Discord status via the Lanyard API."
-                    : "Unable to load live presence from Lanyard right now."}
-                </p>
+
+                {PROFILE.discordHandle && (
+                  <p className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-slate-300">
+                    @{PROFILE.discordHandle}
+                  </p>
+                )}
               </div>
             )}
           </div>
 
           {/* Card 3: Local Time (IST) */}
-          <div className="flex min-h-[210px] flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.025] p-6 backdrop-blur-xl transition-colors hover:border-teal-300/30">
+          <div className="flex min-h-[220px] flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.025] p-6 backdrop-blur-xl transition-colors hover:border-teal-300/30">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-300">
                 <Clock className="h-3.5 w-3.5" />

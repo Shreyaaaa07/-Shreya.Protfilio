@@ -11,6 +11,7 @@ import {
   Loader2,
   Mail,
   MapPin,
+  Music,
   Phone,
   Send,
   WifiOff,
@@ -382,6 +383,15 @@ export function ContactSection() {
               >
                 <Linkedin className="h-4 w-4" />
                 <span>LinkedIn</span>
+              </a>
+              <a
+                href={PROFILE.spotifyUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-300 transition-colors hover:text-teal-300"
+              >
+                <Music className="h-4 w-4" />
+                <span>Spotify</span>
               </a>
               <a
                 href={PROFILE.phoneHref}
