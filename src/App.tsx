@@ -9,6 +9,8 @@ import { ExpertiseSection } from "./components/ExpertiseSection";
 import { JourneySection } from "./components/JourneySection";
 import { ProjectsSection } from "./components/ProjectsSection";
 import { TechStackSection } from "./components/TechStackSection";
+import { ActivitySection } from "./components/ActivitySection";
+import { RightNowSection } from "./components/RightNowSection";
 import { ContactSection } from "./components/ContactSection";
 
 export default function App() {
@@ -32,6 +34,8 @@ export default function App() {
         <JourneySection />
         <ProjectsSection />
         <TechStackSection />
+        <ActivitySection />
+        <RightNowSection />
       </main>
 
       <ContactSection />
