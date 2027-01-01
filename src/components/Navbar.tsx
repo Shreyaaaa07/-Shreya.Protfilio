@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, Copy, Menu, X } from "lucide-react";
+import { Check, Copy, FileText, Menu, X } from "lucide-react";
 import { PROFILE } from "../data/profile";
 
 const NAV_LINKS = [
@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
-export function Navbar() {
+export function Navbar({ onOpenResume }: { onOpenResume: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [copied, setCopied] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -92,6 +92,15 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={onOpenResume}
+              data-cursor="Resume"
+              className="ml-1 inline-flex items-center gap-1.5 rounded-full border border-teal-300/35 bg-teal-300/10 px-3 py-1 text-xs font-medium text-teal-300 transition-colors hover:border-teal-300/70 hover:bg-teal-300/20 hover:text-teal-200"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              <span>Resume</span>
+            </button>
           </nav>
 
           {/* Mobile menu button */}
@@ -122,6 +131,17 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              onOpenResume();
+            }}
+            className="inline-flex w-fit items-center gap-2.5 rounded-full border border-teal-300/40 bg-teal-300/10 px-5 py-2 text-lg font-medium text-teal-300 transition-colors hover:border-teal-300/70 hover:bg-teal-300/20"
+          >
+            <FileText className="h-4 w-4" />
+            <span>Resume</span>
+          </button>
         </div>
 
         <div className="space-y-3 border-t border-white/10 pt-6">

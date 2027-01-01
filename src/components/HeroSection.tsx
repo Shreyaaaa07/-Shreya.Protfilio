@@ -1,9 +1,15 @@
 import { useEffect, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, FileText, MapPin } from "lucide-react";
 import { PROFILE } from "../data/profile";
 import { HeroScene3D } from "./HeroScene3D";
 
-export function HeroSection({ ready }: { ready: boolean }) {
+export function HeroSection({
+  ready,
+  onOpenResume,
+}: {
+  ready: boolean;
+  onOpenResume: () => void;
+}) {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
@@ -90,6 +96,15 @@ export function HeroSection({ ready }: { ready: boolean }) {
               <span>GitHub</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
+            <button
+              type="button"
+              onClick={onOpenResume}
+              data-cursor="Resume"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0b0f18]/70 px-5 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-teal-300/50 hover:text-teal-300"
+            >
+              <FileText className="h-4 w-4 text-teal-300" />
+              <span>Resume</span>
+            </button>
           </div>
         </div>
 
