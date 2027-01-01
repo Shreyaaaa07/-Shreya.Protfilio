@@ -67,7 +67,7 @@ export function HeroSection({ ready }: { ready: boolean }) {
             <span className="italic text-slate-300">{PROFILE.lastName}</span>
           </h1>
           <p className="max-w-md pt-2 text-base leading-relaxed text-slate-300/90">
-            B.Tech CSE undergraduate at Savitribai Phule Pune University building scalable
+            B.Tech CSE undergraduate  building scalable
             microservices, responsive web apps, and applied AI pipelines.
           </p>
 
